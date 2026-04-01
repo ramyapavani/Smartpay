@@ -1,0 +1,151 @@
+/* 
+ * Aurora Edition - Original Layout Re-applied
+ * (Reverting to previous structure with updated colors)
+ */
+
+:root {
+    --primary: #8b5cf6;
+    --secondary: #ec4899;
+    --primary-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    --bg-main: #f4f7f6;
+    --text-white: #ffffff;
+    --text-dark: #333333;
+}
+
+[data-theme="dark"] {
+    --bg-main: #1a1a1a;
+    --text-dark: #f4f7f6;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+}
+
+.container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Navbar Style from 'Blue' Version */
+.navbar {
+    background-color: var(--text-white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] .navbar {
+    background-color: #2d2d2d;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.btn-logout {
+    padding: 0.5rem 1.5rem;
+    border: 1.5px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* Original Large Header Card */
+.header-card {
+    background: var(--primary-gradient);
+    color: var(--text-white);
+    padding: 3rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Stats Grids */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--text-white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+[data-theme="dark"] .stat-card {
+    background-color: #2d2d2d;
+}
+
+/* Forms */
+.auth-card {
+    background: var(--text-white);
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 4rem auto;
+}
+
+[data-theme="dark"] .auth-card {
+    background-color: #2d2d2d;
+}
+
+.auth-card h2 { margin-top: 0; font-size: 2rem; }
+
+.btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+input {
+    width: 100%;
+    padding: 1rem;
+    margin: 0.5rem 0 1.5rem 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+}
+
+.btn-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+.icon { width: 24px; height: 24px; stroke: currentColor; fill: none; vertical-align: middle; }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .navbar { flex-direction: column; gap: 1rem; }
+    .stats-grid { grid-template-columns: 1fr; }
+}

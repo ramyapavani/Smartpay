@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Success - SmartPay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <!-- Standardized Navbar -->
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">
+            <span data-icon="payment"></span>
+            SmartPay
+        </a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="history.html">History</a>
+            <a href="#" onclick="logout()" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container fade-in">
+        <div class="auth-card text-center">
+            <div style="width: 80px; height: 80px; background: var(--primary-soft); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--primary);">
+                <span data-icon="check" style="transform: scale(3);"></span>
+            </div>
+            
+            <h2 style="margin-bottom: 0.5rem; font-size: 2.2rem;">Payment Success!</h2>
+            <p style="margin-bottom: 2rem; opacity: 0.6;">Your UPI transaction was authorized and processed securely.</p>
+
+            <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 8px; text-align: left; margin-bottom: 2rem;">
+                <p style="font-size: 0.8rem; font-weight: 700; margin-bottom: 0.25rem;">Transaction Flow:</p>
+                <p style="font-size: 1.2rem; font-weight: 800; color: var(--primary);" id="successAmount">$0.00</p>
+                <hr style="border: 0.5px solid #ddd; margin: 1rem 0;">
+                <p style="font-size: 0.8rem;">Status: <strong style="color: #10b981;">COMPLETED</strong></p>
+                <p style="font-size: 0.8rem;">Ref ID: <strong id="successId">TXN-00000</strong></p>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <a href="dashboard.html" class="btn-submit" style="text-decoration: none;">Dashboard</a>
+                <a href="history.html" class="btn-submit" style="text-decoration: none; background: var(--text-dark);">View Logs</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const h = Payments.getHistory();
+            if (h.length > 0) {
+                const l = h[h.length - 1];
+                document.getElementById('successAmount').textContent = `$${l.amount.toFixed(2)}`;
+                document.getElementById('successId').textContent = l.id;
+            }
+        });
+    </script>
+</body>
+</html>

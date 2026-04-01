@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Dashboard - SmartPay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <!-- Navbar from Blue Version -->
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">
+            <span data-icon="payment"></span>
+            SmartPay
+        </a>
+        <div class="nav-links">
+            <a href="payment.html">
+                <span data-icon="payment"></span> Make Payment
+            </a>
+            <a href="history.html">
+                <span data-icon="history"></span> History
+            </a>
+            <button class="btn-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span data-icon="sun" class="sun-icon"></span>
+                <span data-icon="moon" class="moon-icon" style="display:none;"></span>
+            </button>
+            <a href="#" onclick="logout()" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+        <!-- Big Header Card -->
+        <div class="header-card text-center" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div style="background: rgba(255,255,255,0.2); width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                <span data-icon="user" style="transform: scale(2.5);"></span>
+            </div>
+            <h1 style="color: white; margin: 0; font-size: 2.5rem;">Welcome back, <span id="userName">User</span>!</h1>
+            <p style="color: rgba(255,255,255,0.8); font-size: 1.2rem; margin-top: 0.5rem;" id="userPhone">9876543210</p>
+            
+            <div style="position: absolute; right: 2rem; top: 2rem; background: rgba(0,0,0,0.1); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">PREMIUM ACCOUNT ACTIVE</div>
+        </div>
+
+        <!-- 4 Stat Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div style="width: 40px; height: 40px; background: var(--primary-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary); margin: 0 auto 1rem;">
+                    <span data-icon="payment"></span>
+                </div>
+                <p style="font-size: 0.8rem; font-weight: 700; opacity: 0.6; text-transform: uppercase;">Total Balance</p>
+                <h2 style="margin: 0.5rem 0; font-size: 1.8rem; color: var(--primary);">$12,450.00</h2>
+            </div>
+            <div class="stat-card">
+                <div style="width: 40px; height: 40px; background: rgba(245, 158, 11, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #f59e0b; margin: 0 auto 1rem;">
+                    <span data-icon="history"></span>
+                </div>
+                <p style="font-size: 0.8rem; font-weight: 700; opacity: 0.6; text-transform: uppercase;">Transactions</p>
+                <h2 style="margin: 0.5rem 0; font-size: 1.8rem;" id="statCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <div style="width: 40px; height: 40px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #10b981; margin: 0 auto 1rem;">
+                    <span data-icon="check"></span>
+                </div>
+                <p style="font-size: 0.8rem; font-weight: 700; opacity: 0.6; text-transform: uppercase;">Today's Volume</p>
+                <h2 style="margin: 0.5rem 0; font-size: 1.8rem;" id="statTotalSent">$0.00</h2>
+            </div>
+            <div class="stat-card">
+                <div style="width: 40px; height: 40px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary); margin: 0 auto 1rem;">
+                    <span data-icon="dashboard"></span>
+                </div>
+                <p style="font-size: 0.8rem; font-weight: 700; opacity: 0.6; text-transform: uppercase;">Avg. Ticket</p>
+                <h2 style="margin: 0.5rem 0; font-size: 1.8rem;">$1,000.00</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2">
+            <div class="stat-card" style="text-align: left;">
+                <h3>Quick Actions</h3>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <a href="payment.html" class="btn-submit" style="text-decoration: none; display: inline-block; width: auto; padding: 0.75rem 1.5rem;">New Payment</a>
+                    <a href="history.html" class="btn-submit" style="text-decoration: none; display: inline-block; width: auto; padding: 0.75rem 1.5rem; background: var(--text-dark); color: white;">History</a>
+                </div>
+            </div>
+            <div class="stat-card" style="text-align: left;">
+                <h3>Recent Activity</h3>
+                <div id="recentActivity" style="margin-top: 1rem;">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = Auth.checkSession();
+            if (user) {
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userPhone').textContent = user.phone;
+            }
+
+            const history = Payments.getHistory().sort((a, b) => new Date(b.date) - new Date(a.date));
+            const total = history.reduce((acc, curr) => acc + curr.amount, 0);
+            
+            document.getElementById('statCount').textContent = history.length;
+            document.getElementById('statTotalSent').textContent = `$${total.toFixed(2)}`;
+
+            const container = document.getElementById('recentActivity');
+            if (history.length === 0) {
+                container.innerHTML = '<p style="opacity: 0.5;">No recent transactions.</p>';
+            } else {
+                container.innerHTML = history.slice(0, 3).map(p => `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">
+                        <span>${p.method}</span>
+                        <strong>$${p.amount.toFixed(2)}</strong>
+                    </div>
+                `).join('');
+                UI.injectIcons();
+            }
+        });
+    </script>
+</body>
+</html>

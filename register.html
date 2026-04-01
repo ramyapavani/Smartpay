@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - SmartPay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <!-- Standardized Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span data-icon="payment"></span>
+            SmartPay
+        </a>
+        <div class="nav-links">
+            <a href="login.html" class="btn-logout">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="container fade-in">
+        <div class="auth-card text-center">
+            <div style="width: 60px; height: 60px; background: var(--primary-soft); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--primary);">
+                <span data-icon="user" style="transform: scale(2);"></span>
+            </div>
+            
+            <h2 style="margin-bottom: 0.5rem; font-size: 2rem;">Create Account</h2>
+            <p style="margin-bottom: 2.5rem; opacity: 0.6;">Start your secure payment journey</p>
+
+            <div id="registerForm">
+                <div style="text-align: left;">
+                    <label style="font-weight: 700; font-size: 0.9rem;">Full Name</label>
+                    <input type="text" id="regName" placeholder="John Doe" required>
+                    
+                    <label style="font-weight: 700; font-size: 0.9rem;">Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="9876543210" required>
+                    
+                    <label style="font-weight: 700; font-size: 0.9rem;">Password</label>
+                    <input type="password" id="regPass" placeholder="••••••••" required>
+                </div>
+
+                <button onclick="handleRegister()" class="btn-submit">Sign Up</button>
+
+                <div style="margin-top: 1.5rem; font-size: 0.9rem; border-top: 1px solid #eee; padding-top: 1.5rem;">
+                    Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function handleRegister() {
+            const name = document.getElementById('regName').value;
+            const phone = document.getElementById('regPhone').value;
+            const pass = document.getElementById('regPass').value;
+
+            if (Auth.register(name, phone, pass)) {
+                UI.showAlert('Successfully Registered!', 'success');
+                setTimeout(() => window.location.href = 'dashboard.html', 800);
+            } else {
+                UI.showAlert('Check phone number', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

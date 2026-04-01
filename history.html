@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - SmartPay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <!-- Navbar from Blue Version -->
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">
+            <span data-icon="payment"></span>
+            SmartPay
+        </a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="payment.html">Make Payment</a>
+            <a href="#" onclick="logout()" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+        <div class="header-card">
+            <h1>Transaction History</h1>
+            <p style="color: rgba(255,255,255,0.8);">View all your past secure payments and digital transfers.</p>
+        </div>
+
+        <div class="stat-card" style="padding: 0; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead style="background: var(--bg-main);">
+                    <tr>
+                        <th style="padding: 1.5rem;">ID</th>
+                        <th style="padding: 1.5rem;">Method</th>
+                        <th style="padding: 1.5rem;">Date</th>
+                        <th style="padding: 1.5rem;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <!-- JS filled -->
+                </tbody>
+            </table>
+            <div id="emptyState" style="display:none; padding: 3rem; text-align: center; opacity: 0.5;">
+                No transactions yet.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const history = Payments.getHistory().sort((a, b) => new Date(b.date) - new Date(a.date));
+            if (history.length === 0) {
+                document.getElementById('emptyState').style.display = 'block';
+                return;
+            }
+
+            const body = document.getElementById('historyBody');
+            body.innerHTML = history.map(p => `
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 1.5rem; font-family: monospace;">${p.id}</td>
+                    <td style="padding: 1.5rem;">${p.method}</td>
+                    <td style="padding: 1.5rem;">${new Date(p.date).toLocaleDateString()}</td>
+                    <td style="padding: 1.5rem; font-weight: 700; color: var(--primary);">$${p.amount.toFixed(2)}</td>
+                </tr>
+            `).join('');
+            UI.injectIcons();
+        });
+    </script>
+</body>
+</html>

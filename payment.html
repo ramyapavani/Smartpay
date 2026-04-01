@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Payment - SmartPay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <!-- Navbar from Blue Version -->
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">
+            <span data-icon="payment"></span>
+            SmartPay
+        </a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="history.html">History</a>
+            <button class="btn-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+               <span data-icon="sun" class="sun-icon"></span>
+               <span data-icon="moon" class="moon-icon" style="display:none;"></span>
+           </button>
+            <a href="#" onclick="logout()" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+        <div class="header-card">
+            <h1>Authorised Secure Payment</h1>
+            <p style="color: rgba(255,255,255,0.8);">Enter the amount and select your preferred secure gateway.</p>
+        </div>
+
+        <div class="auth-card" style="max-width: 600px; margin: 0 auto;">
+            <label style="font-weight: 700; font-size: 1rem;">Payment Amount (USD)</label>
+            <input type="number" id="payAmount" placeholder="0.00" step="0.01" style="font-size: 1.5rem; height: 60px;">
+
+            <p style="font-weight: 700; font-size: 1rem; margin-bottom: 1rem;">Select Payment Gateway</p>
+            <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <button onclick="selectMethod('UPI')" id="btn-upi" class="stat-card btn" style="border: 2px solid #eee; width: 100%; cursor:pointer;">
+                    <span data-icon="upi" style="transform: scale(2.5);"></span>
+                    <p style="margin-top: 1rem; font-weight: 800;">UPI</p>
+                </button>
+                <button onclick="selectMethod('Visa')" id="btn-visa" class="stat-card btn" style="border: 2px solid #eee; width: 100%; cursor:pointer;">
+                    <span data-icon="visa" style="transform: scale(2.5);"></span>
+                    <p style="margin-top: 1rem; font-weight: 800;">VISA</p>
+                </button>
+                <button onclick="selectMethod('Master')" id="btn-master" class="stat-card btn" style="border: 2px solid #eee; width: 100%; cursor:pointer;">
+                    <span data-icon="master" style="transform: scale(2.5);"></span>
+                    <p style="margin-top: 1rem; font-weight: 800;">MASTER</p>
+                </button>
+            </div>
+
+            <button id="finalPayBtn" onclick="executePayment()" class="btn-submit" disabled>Authorize & Pay</button>
+        </div>
+    </div>
+
+    <script>
+        let currentMethod = null;
+
+        function selectMethod(method) {
+            currentMethod = method;
+            document.querySelectorAll('.stat-card').forEach(btn => {
+                btn.style.borderColor = '#eee';
+                btn.style.background = 'var(--text-white)';
+                btn.style.color = 'var(--text-dark)';
+            });
+            const btnId = method === 'UPI' ? 'btn-upi' : (method === 'Visa' ? 'btn-visa' : 'btn-master');
+            const target = document.getElementById(btnId);
+            target.style.borderColor = 'var(--primary)';
+            target.style.background = 'var(--primary-soft)';
+            target.style.color = 'var(--primary)';
+            
+            document.getElementById('finalPayBtn').disabled = false;
+        }
+
+        function executePayment() {
+            const amount = document.getElementById('payAmount').value;
+            if (!amount || amount <= 0) {
+                UI.showAlert('Invalid initial amount', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('finalPayBtn');
+            btn.innerHTML = 'Connecting Gateway...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                Payments.save(currentMethod, amount);
+                UI.showAlert('Payment Successful!', 'success');
+                const pageMap = { 'UPI': 'upi.html', 'Visa': 'visa.html', 'Master': 'mastercard.html' };
+                setTimeout(() => window.location.href = pageMap[currentMethod], 800);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

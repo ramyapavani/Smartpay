@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - SmartPay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <!-- Standardized Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span data-icon="payment"></span>
+            SmartPay
+        </a>
+        <div class="nav-links">
+            <a href="register.html" class="btn-logout">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="container fade-in">
+        <div class="auth-card text-center">
+            <div style="width: 60px; height: 60px; background: var(--primary-soft); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--primary);">
+                <span data-icon="payment" style="transform: scale(2);"></span>
+            </div>
+            
+            <h2 style="margin-bottom: 0.5rem; font-size: 2rem;">Welcome Back</h2>
+            <p style="margin-bottom: 2.5rem; opacity: 0.6;">Sign in to your secure account</p>
+
+            <div id="loginForm">
+                <div style="text-align: left;">
+                    <label style="font-weight: 700; font-size: 0.9rem;">Phone Number</label>
+                    <input type="tel" id="loginPhone" placeholder="9876543210" required>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <label style="font-weight: 700; font-size: 0.9rem;">Password</label>
+                        <a href="#" style="font-size: 0.75rem; color: var(--primary); text-decoration: none;">Forgot?</a>
+                    </div>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+
+                <button onclick="handleLogin()" class="btn-submit">Sign In</button>
+
+                <div style="margin-top: 1.5rem; font-size: 0.9rem; border-top: 1px solid #eee; padding-top: 1.5rem;">
+                    Don't have an account? <a href="register.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Sign up free</a>
+                </div>
+            </div>
+
+            <!-- Mock Info -->
+            <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-main); border-radius: 8px; border: 1px dashed var(--primary); text-align: left;">
+                <p style="font-size: 0.75rem; font-weight: 700; margin-bottom: 0.25rem;">Mock Access:</p>
+                <p style="font-size: 0.75rem; margin: 0;">Phone: <strong>9876543210</strong> / Pass: <strong>123456</strong></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function handleLogin() {
+            const phone = document.getElementById('loginPhone').value;
+            const pass = document.getElementById('loginPassword').value;
+
+            if (Auth.login(phone, pass)) {
+                UI.showAlert('Login Successful!', 'success');
+                setTimeout(() => window.location.href = 'dashboard.html', 800);
+            } else {
+                UI.showAlert('Invalid credentials', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

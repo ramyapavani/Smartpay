@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPay - Secure Digital Payments</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <!-- Navbar from Blue Version -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span data-icon="payment"></span>
+            SmartPay
+        </a>
+        <div class="nav-links">
+            <button class="btn-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span data-icon="sun" class="sun-icon"></span>
+                <span data-icon="moon" class="moon-icon" style="display:none;"></span>
+            </button>
+            <a href="login.html">Sign In</a>
+            <a href="register.html" class="btn-logout" style="background: var(--primary); color: white; border: none;">Get Started</a>
+        </div>
+    </nav>
+
+    <header class="container text-center" style="padding: 6rem 1rem;">
+        <h1 style="font-size: 4rem; margin-bottom: 1rem; letter-spacing: -0.05em;">
+            Secure Payments for <br>
+            <span style="color: var(--primary);">Universal Access.</span>
+        </h1>
+        <p style="font-size: 1.25rem; opacity: 0.7; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            The most reliable platform to track and manage your digital finance 
+            with bank-grade encryption and real-time history.
+        </p>
+        
+        <div style="display: flex; justify-content: center; gap: 1.5rem;">
+            <a href="register.html" class="btn-submit" style="text-decoration: none; width: auto; padding: 1rem 3rem;">Start Now</a>
+            <a href="login.html" class="btn-submit" style="text-decoration: none; width: auto; padding: 1rem 3rem; background: var(--text-dark);">Login with Phone</a>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); text-align: center;">
+            <div class="stat-card">
+                <span data-icon="phone" style="transform: scale(2); color: var(--primary);"></span>
+                <h3 style="margin-top: 1.5rem;">Phone Auth</h3>
+                <p>Access your account securely using your verified phone number.</p>
+            </div>
+            <div class="stat-card">
+                <span data-icon="check" style="transform: scale(2); color: #10b981;"></span>
+                <h3 style="margin-top: 1.5rem;">High Security</h3>
+                <p>Every transaction is protected by modern cryptographic standards.</p>
+            </div>
+            <div class="stat-card">
+                <span data-icon="history" style="transform: scale(2); color: #f59e0b;"></span>
+                <h3 style="margin-top: 1.5rem;">Real-time History</h3>
+                <p>Track your spending with instant notification and detailed audit logs.</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
